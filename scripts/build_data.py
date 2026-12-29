@@ -14,7 +14,6 @@ FASE = {"FORMALIZED": "En curso", "FUNDED": "En curso", "CLOSED": "Cerrado", "CA
 # devolución del capital: vencimiento estimado a partir del plazo de la ficha del proyecto.
 VENC_MANUAL = {
     "P000431": ("2027-Q4", "Préstamo a 24 meses desde el 11/12/2025: el capital se devolvería hacia el 4T 2027. El calendario solo muestra los cupones trimestrales."),
-    "P000261": ("2026-Q4", "Plazo de 24 meses ya cumplido (feb. 2026); sigue pagando intereses y Urbanitae no da fecha de devolución del capital."),
 }
 Q_MID = {"Q1": (2, 15), "Q2": (5, 15), "Q3": (8, 15), "Q4": (11, 15)}
 
@@ -48,10 +47,49 @@ def xirr(flows):
     return round(mid * 100, 2)
 
 
+def numes(s):
+    s = s.strip()
+    return None if s in ("-", "") else float(s.replace("€", "").replace("%", "").replace(".", "").replace(",", "."))
+
+
+def aplicar_evolucion(titular, inv, cal):
+    """Si existe data/raw/evolucion_<titular>.txt (tabla «Evolución de mis proyectos» de la web
+    nueva de Urbanitae), sus cifras mandan para los proyectos en curso: total a recibir, pendiente,
+    cierre estimado y TIR estimada/actualizada."""
+    f = ROOT / "data" / "raw" / f"evolucion_{titular}.txt"
+    if not f.exists():
+        return
+    by_name = {r["nombre"].strip(): r for r in inv}
+    for line in open(f, encoding="utf-8"):
+        if line.startswith("#") or not line.strip():
+            continue
+        c = line.rstrip("\n").split(";")
+        r = by_name.get(c[0].strip())
+        if not r or FASE.get(r["fase"]) != "En curso":
+            continue
+        pid = r["id"]
+        r["target_irr"], r["actual_irr"] = c[3].replace("%", "").replace(",", ".").replace("-", ""), c[4].replace("%", "").replace(",", ".").replace("-", "")
+        # «Ganancia estimada» de la web es la previsión inicial; el total esperado hoy sale de
+        # la rentabilidad actualizada. Lo ya cobrado = previsión inicial − pendiente que muestra la web.
+        inicial, pend_web, cierre = numes(c[6]), numes(c[7]), c[8].strip()
+        rent_act = numes(c[2]) if numes(c[2]) is not None else numes(c[1])
+        invertido = numes(c[5])
+        total = round(invertido * (1 + rent_act / 100), 2) if rent_act is not None else inicial
+        cobrado = (inicial or 0) - (pend_web or 0)
+        pend = round(max(total - cobrado, 0), 2)
+        if total is not None:
+            cal["totalRefunds"][pid] = total
+        cal["paymentPeriods"] = [p for p in cal["paymentPeriods"] if not (p[0] == pid and not p[5])]
+        if pend and cierre not in ("-", ""):
+            q, y = cierre.split()
+            cal["paymentPeriods"].append([pid, None, "Q" + q[1], y, pend, False])
+
+
 def build(titular):
     raw = ROOT / "data" / "raw"
     inv = list(csv.DictReader(open(raw / f"inversiones_{titular}.tsv", encoding="utf-8"), delimiter="\t"))
     cal = json.load(open(raw / f"calendario_{titular}.json", encoding="utf-8"))
+    aplicar_evolucion(titular, inv, cal)
     pagos = []
     for pid, pdate, q, y, amt, done in cal["paymentPeriods"]:
         m, d = Q_MID[q]

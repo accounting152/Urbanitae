@@ -17,32 +17,36 @@ fj,Alicante | Proyecto Allonbay Azure,P000259,cobrado,2026-10-22,2026-Q4,2026-10
 fj,Marbella | Proyecto Villa Alcalá,P000261,cobrado,2026-11-05,2026-Q4,2026-11-05,343.75
 fj,Madrid | Proyecto Alcotán Zabala,P000270,cobrado,2026-11-11,2026-Q4,2026-11-11,2133.33
 fj,Cádiz | Proyecto Playa de las Piletas,P000266,cobrado,2026-11-12,2026-Q4,2026-11-12,3842.32
-fj,Alicante | Proyecto Allonbay Azure,P000259,previsto,,2026-Q4,2026-11-15,270
-fj,Oporto | Proyecto Barao Forrester,P000272,previsto,,2026-Q4,2026-11-15,8637.6
-fj,Marbella | Proyecto Villa Alcalá,P000261,previsto,,2026-Q4,2026-11-15,230
-fj,Madrid | Proyecto El Olivo,P000282,previsto,,2026-Q4,2026-11-15,5500
-fj,Ibiza | Proyecto Vista Alegre,P000273,previsto,,2027-Q1,2027-02-15,2798.5
-fj,Málaga | Proyecto Oceánika,P000292,previsto,,2027-Q1,2027-02-15,4380
-fj,Málaga | Proyecto Villa Orquídea,P000344,previsto,,2027-Q1,2027-02-15,5625
-fj,Marbella | Proyecto Villa Generalife,P000264,previsto,,2027-Q2,2027-05-15,12110
-fj,Cádiz | Proyecto Playa de las Piletas,P000266,previsto,,2027-Q3,2027-08-15,22400
+fj,Alicante | Proyecto Allonbay Azure,P000259,cobrado,2026-11-20,2026-Q4,2026-11-20,1225.0
+fj,Málaga | Proyecto Oceánika,P000292,cobrado,2026-12-15,2026-Q4,2026-12-15,4471.33
+fj,Marbella | Proyecto Villa Alcalá,P000261,cobrado,2026-12-17,2026-Q4,2026-12-17,1760.54
+fj,Huelva | Proyecto La Antilla,P000291,cobrado,2026-12-24,2026-Q4,2026-12-24,5187.84
+fj,Málaga | Proyecto Celestia Homes,P000355,cobrado,2026-12-24,2026-Q4,2026-12-24,664.08
+fj,Alicante | Proyecto Allonbay Azure,P000259,previsto,,2027-Q1,2027-02-15,280.0
+fj,Oporto | Proyecto Barao Forrester,P000272,previsto,,2027-Q1,2027-02-15,8637.6
+fj,Ibiza | Proyecto Vista Alegre,P000273,previsto,,2027-Q1,2027-02-15,2384.28
+fj,Madrid | Proyecto El Olivo,P000282,previsto,,2027-Q1,2027-02-15,5528.4
+fj,Málaga | Proyecto Villa Orquídea,P000344,previsto,,2027-Q1,2027-02-15,5625.0
+fj,Málaga | Proyecto Celestia Homes,P000355,previsto,,2027-Q1,2027-02-15,2485.92
+fj,Marbella | Proyecto Villa Alcalá,P000261,previsto,,2027-Q2,2027-05-15,3855.96
+fj,Marbella | Proyecto Villa Generalife,P000264,previsto,,2027-Q2,2027-05-15,12111.77
 fj,Oporto | Proyecto Oasis,P000274,previsto,,2027-Q3,2027-08-15,7426.05
-fj,Huelva | Proyecto La Antilla,P000291,previsto,,2027-Q4,2027-11-15,5194
-fj,Marbella | Proyecto Elviria Homes,P000301,previsto,,2027-Q4,2027-11-15,11505
-fj,Málaga I Proyecto El Higuerón TB51,P000361,previsto,,2028-Q2,2028-05-15,27621
-fj,Madrid | Proyecto Oficinas Mazarredo II,P000463,previsto,,2028-Q2,2028-05-15,7180
-fj,Málaga | Proyecto Polarsol,P000478,previsto,,2028-Q2,2028-05-15,4250
-fj,Madrid | Proyecto Alcotán Zabala,P000270,previsto,,2028-Q3,2028-08-15,8814
-fj,Málaga | Proyecto El Higuerón TB65,P000367,previsto,,2028-Q3,2028-08-15,22360
-fj,Málaga | Proyecto Manilva,P000296,previsto,,2028-Q4,2028-11-15,8300
-fj,Madrid | Proyecto López de Hoyos,P000318,previsto,,2028-Q4,2028-11-15,9743.65
-fj,Málaga | Proyecto Celestia Homes,P000355,previsto,,2028-Q4,2028-11-15,4149
-fj,Málaga | Proyecto Las Mesas,P000386,previsto,,2028-Q4,2028-11-15,1680
-fj,Móstoles | Proyecto América,P000295,previsto,,2029-Q1,2029-02-15,15250
-fj,Málaga | Proyecto Kala,P000389,previsto,,2029-Q1,2029-02-15,14760
+fj,Cádiz | Proyecto Playa de las Piletas,P000266,previsto,,2027-Q4,2027-11-15,18557.68
+fj,Málaga I Proyecto El Higuerón TB51,P000361,previsto,,2028-Q2,2028-05-15,27621.0
+fj,Málaga | Proyecto Polarsol,P000478,previsto,,2028-Q2,2028-05-15,4250.0
+fj,Madrid | Proyecto Alcotán Zabala,P000270,previsto,,2028-Q3,2028-08-15,6680.67
+fj,Huelva | Proyecto La Antilla,P000291,previsto,,2028-Q3,2028-08-15,16184.56
+fj,Málaga | Proyecto El Higuerón TB65,P000367,previsto,,2028-Q3,2028-08-15,22360.0
+fj,Madrid | Proyecto Oficinas Mazarredo II,P000463,previsto,,2028-Q3,2028-08-15,7180.0
+fj,Málaga | Proyecto Manilva,P000296,previsto,,2028-Q4,2028-11-15,8300.0
+fj,Marbella | Proyecto Elviria Homes,P000301,previsto,,2028-Q4,2028-11-15,11505.0
+fj,Madrid | Proyecto López de Hoyos,P000318,previsto,,2028-Q4,2028-11-15,8518.19
+fj,Málaga | Proyecto Las Mesas,P000386,previsto,,2029-Q1,2029-02-15,1673.28
+fj,Málaga | Proyecto Kala,P000389,previsto,,2029-Q1,2029-02-15,14760.0
 fj,Málaga | Proyecto Moon 64,P000396,previsto,,2029-Q1,2029-02-15,20352.5
-fj,Alicante I Proyecto Essence,P000447,previsto,,2029-Q1,2029-02-15,12271
-fj,Oporto | Proyecto Francos,P000364,previsto,,2029-Q3,2029-08-15,8685
+fj,Alicante I Proyecto Essence,P000447,previsto,,2029-Q1,2029-02-15,12271.0
+fj,Móstoles | Proyecto América,P000295,previsto,,2029-Q2,2029-05-15,15250.0
+fj,Oporto | Proyecto Francos,P000364,previsto,,2029-Q3,2029-08-15,8685.0
 padre,Madrid | Proyecto López de Hoyos,P000318,cobrado,2025-03-19,2025-Q1,2025-03-19,721.92
 padre,Málaga | Proyecto Bulevar 360,P000309,cobrado,2026-02-26,2026-Q1,2026-02-26,4801.51
 padre,Málaga | Proyecto Bulevar 360 II,P000313,cobrado,2026-02-26,2026-Q1,2026-02-26,5988.63

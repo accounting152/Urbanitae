@@ -1,0 +1,35 @@
+# urbanitae.com/es/privado/evolucion/ · "Evolución de mis proyectos", extraído 2026-12-29
+# proyecto;rent_est;rent_act;tir_est;tir_act;invertido;ganancia_estimada(total a recibir);pendiente_de_recibir;cierre_estimado;proximo_reembolso;tipo
+Madrid Centro | Proyecto Local Prime;33,80%;13,90%;5%;14,71%;3.000€;4.014€;596,92€;T4 2024;T1 2026;Plusvalía
+Alicante | Proyecto Allonbay Azure;40,20%;50,20%;14,50%;15,20%;2.500€;3.505€;30€;T1 2027;T1 2027;Plusvalía
+Marbella | Proyecto Villa Alcalá;26,50%;26,25%;10,50%;10,50%;5.000€;6.325€;3.868,46€;T2 2027;T4 2026;Préstamo
+Marbella | Proyecto Villa Generalife;15,75%;34,63%;10,50%;10,50%;10.000€;11.575€;10.223,77€;T2 2027;T2 2027;Préstamo
+Cádiz | Proyecto Playa de las Piletas;62,80%;60%;17,60%;14,20%;14.000€;22.792€;18.949,68€;T4 2027;T3 2027;Plusvalía
+Madrid | Proyecto Alcotán Zabala;47%;46,90%;13,70%;11%;6.000€;8.820€;6.686,67€;T3 2028;T3 2028;Plusvalía
+Málaga | Las Lagunas de Mijas;15,75%;13,90%;10,50%;10,30%;4.000€;4.630€;74,67€;-;-;Préstamo
+Oporto | Proyecto Barao Forrester;46,40%;46,40%;16,50%;16,50%;5.900€;8.637,60€;8.637,60€;T1 2027;T1 2027;Plusvalía
+Ibiza | Proyecto Vista Alegre;34,80%;34,80%;14,80%;14,10%;2.500€;3.370€;2.384,28€;T1 2027;T1 2027;Plusvalía
+Oporto | Proyecto Oasis;65,70%;59,70%;18,30%;15,60%;4.650€;7.705,05€;7.705,05€;T3 2027;T3 2027;Plusvalía
+Málaga | Residencial Santa Inés;15,10%;15,60%;13%;12,80%;1.000€;1.151€;0€;-;-;Préstamo
+Madrid | Proyecto El Olivo;37,50%;38,21%;15%;13,62%;4.000€;5.500€;5.500€;T1 2027;T1 2027;Préstamo
+Valencia | Proyecto Montesano;7,60%;7,60%;13%;22,60%;4.000€;4.304€;0,67€;T4 2024;-;Préstamo
+Huelva | Proyecto La Antilla;79%;52,66%;21,40%;17,48%;14.000€;25.060€;19.872,16€;T3 2028;T4 2026;Plusvalía
+Málaga | Proyecto Oceánika;51%;49%;18%;18%;3.000€;4.530€;58,67€;T4 2026;T4 2026;Plusvalía
+Móstoles | Proyecto América;52,50%;52,50%;15,10%;12%;10.000€;15.250€;15.250€;T2 2029;T2 2029;Plusvalía
+Málaga | Proyecto Manilva;66%;66%;18,40%;12,65%;5.000€;8.300€;8.300€;T4 2028;T4 2028;Plusvalía
+Marbella | Proyecto Elviria Homes;53,40%;53,40%;15,30%;13,29%;7.500€;11.505€;11.505€;T4 2028;T4 2027;Plusvalía
+Marbella | Proyecto Guadalmina Alta;18%;-;12%;-;2.500€;2.950€;450€;-;-;Préstamo
+Madrid | Proyecto López de Hoyos;43,50%;43,50%;15%;10%;6.790€;9.743,65€;8.518,19€;T4 2028;T4 2028;Plusvalía
+Málaga | Proyecto Villa Orquídea;25%;25%;12,50%;12,50%;4.500€;5.625€;5.625€;T1 2027;T1 2027;Préstamo
+Lisboa | Proyecto Overseas Residencias;62,40%;-;17,50%;-;5.000€;8.120€;3.120€;-;-;Plusvalía
+Las Palmas | Hotel Roca Negra;25,67%;16,14%;14%;13,85%;3.000€;3.770,10€;285,93€;-;-;Préstamo
+Málaga | Proyecto Celestia Homes;38,30%;5%;13,80%;4%;3.000€;4.149€;3.484,92€;T1 2027;T4 2026;Plusvalía
+Málaga I Proyecto El Higuerón TB51;55%;55%;15,80%;15,80%;17.820€;27.621€;27.621€;T2 2028;T2 2028;Plusvalía
+Oporto | Proyecto Francos;73,70%;73,70%;15,08%;15,10%;5.000€;8.685€;8.685€;T3 2029;T3 2029;Plusvalía
+Málaga | Proyecto El Higuerón TB65;86,50%;72%;18%;19,71%;13.000€;24.245€;24.245€;T3 2028;T3 2028;Plusvalía
+Málaga | Proyecto Las Mesas;49,40%;49,40%;15,20%;15,20%;1.120€;1.673,28€;1.673,28€;T1 2029;T1 2029;Plusvalía
+Málaga | Proyecto Kala;64%;64%;16%;15,20%;9.000€;14.760€;14.760€;T1 2029;T1 2029;Plusvalía
+Málaga | Proyecto Moon 64;75%;75%;20%;20,40%;11.630€;20.352,50€;20.352,50€;T1 2029;T1 2029;Plusvalía
+Alicante I Proyecto Essence;75,30%;75,30%;20,60%;20,60%;7.000€;12.271€;12.271€;T1 2029;T1 2029;Plusvalía
+Madrid | Proyecto Oficinas Mazarredo II;43,60%;43,60%;19%;19%;5.000€;7.180€;7.180€;T3 2028;T2 2028;Plusvalía
+Málaga | Proyecto Polarsol;25%;25%;12,50%;12,50%;3.400€;4.250€;4.250€;T2 2028;T2 2028;Préstamo
