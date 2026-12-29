@@ -5,11 +5,36 @@
     "fj": {
       "resumen": "Lo cobrado (50.208,76 €) y la rentabilidad prevista hoy de los proyectos en curso (53,48 %) cuadran con la web de Urbanitae.",
       "cobros": [
-        ["2026-11-20", "Allonbay Azure", 992.25, ""],
-        ["2026-12-15", "Oceánika", 4188.77, ""],
-        ["2026-12-17", "Villa Alcalá", 1596.98, "intereses"],
-        ["2026-12-24", "La Antilla", 5187.83, ""],
-        ["2026-12-24", "Celestia Homes", 664.08, ""]
+        [
+          "2026-11-20",
+          "Allonbay Azure",
+          992.25,
+          ""
+        ],
+        [
+          "2026-12-15",
+          "Oceánika",
+          4188.77,
+          ""
+        ],
+        [
+          "2026-12-17",
+          "Villa Alcalá",
+          1596.98,
+          "intereses"
+        ],
+        [
+          "2026-12-24",
+          "La Antilla",
+          5187.83,
+          ""
+        ],
+        [
+          "2026-12-24",
+          "Celestia Homes",
+          664.08,
+          ""
+        ]
       ],
       "sin_cobros": "",
       "cambios": [
@@ -19,7 +44,93 @@
         "Villa Alcalá: Urbanitae ya le da cierre en el 2T 2027 (antes no tenía fecha).",
         "Fechas que se adelantan: Elviria Homes al 4T 2027; Allonbay Azure y Celestia Homes al 1T 2027.",
         "La columna TIR muestra ahora la TIR actualizada de Urbanitae en todos los proyectos, en lugar del cálculo aproximado."
-      ]
+      ],
+      "variaciones": {
+        "ultima": [
+          [
+            "Málaga | Proyecto Celestia Homes",
+            38.3,
+            5.0
+          ],
+          [
+            "Alicante | Proyecto Allonbay Azure",
+            40.2,
+            50.2
+          ]
+        ],
+        "inicio": [
+          [
+            "Málaga | Proyecto Celestia Homes",
+            38.3,
+            5.0,
+            13.8,
+            4.0
+          ],
+          [
+            "Huelva | Proyecto La Antilla",
+            79.0,
+            52.66,
+            21.4,
+            17.48
+          ],
+          [
+            "Málaga | Proyecto El Higuerón TB65",
+            86.5,
+            72.0,
+            18.0,
+            19.71
+          ],
+          [
+            "Oporto | Proyecto Oasis",
+            65.7,
+            59.7,
+            18.3,
+            15.6
+          ],
+          [
+            "Cádiz | Proyecto Playa de las Piletas",
+            62.8,
+            60.0,
+            17.6,
+            14.2
+          ],
+          [
+            "Madrid | Proyecto López de Hoyos",
+            43.5,
+            43.5,
+            15.0,
+            10.0
+          ],
+          [
+            "Málaga | Proyecto Manilva",
+            66.0,
+            66.0,
+            18.4,
+            12.65
+          ],
+          [
+            "Móstoles | Proyecto América",
+            52.5,
+            52.5,
+            15.1,
+            12.0
+          ],
+          [
+            "Alicante | Proyecto Allonbay Azure",
+            40.2,
+            50.2,
+            14.5,
+            15.2
+          ],
+          [
+            "Marbella | Proyecto Villa Generalife",
+            15.75,
+            34.63,
+            10.5,
+            10.5
+          ]
+        ]
+      }
     },
     "padre": {
       "resumen": "Capital activo de 74.836,73 € y rentabilidad actualizada del 44,96 % (antes 44,05 %), igual que en la web de Urbanitae.",
@@ -28,10 +139,42 @@
       "cambios": [
         "Marjolin (París): la rentabilidad actualizada se queda en un 10 % (TIR 5 %), muy por debajo del 63,5 % previsto al invertir. Ya ha recuperado casi todo: quedan unos 250 € por cobrar, con cierre en el 4T 2027.",
         "Alcalá 552: Urbanitae confirma el cierre en el 4T 2027, la fecha que ya se había estimado.",
-        "Residencia Marte: baja un poco, del 38 % al 35 % (total esperado de 10.800 €).",
+        "Residencia Marte: la rentabilidad esperada sube del 25 % al 35 % (total esperado de 10.800 €), aunque sigue algo por debajo del 38 % previsto al invertir.",
         "Contrueces: sigue en el 76,6 %, pero la TIR actualizada baja del 17,6 % al 13,5 % porque el plazo se alarga hasta el 4T 2029.",
         "La columna TIR muestra ahora la TIR actualizada de Urbanitae en todos los proyectos."
-      ]
+      ],
+      "variaciones": {
+        "ultima": [
+          [
+            "Madrid | Proyecto Residencia Marte",
+            25.0,
+            35.0
+          ]
+        ],
+        "inicio": [
+          [
+            "Paris | Proyecto Marjolin",
+            63.5,
+            10.0,
+            17.8,
+            5.0
+          ],
+          [
+            "Madrid | Proyecto López de Hoyos",
+            43.5,
+            43.5,
+            15.0,
+            10.0
+          ],
+          [
+            "Asturias | Proyecto Residencial Contrueces",
+            76.2,
+            76.62,
+            17.6,
+            13.5
+          ]
+        ]
+      }
     },
     "madre": {
       "resumen": "43.620 € invertidos y rentabilidad actualizada del 46,79 %, sin cambios desde noviembre.",
@@ -41,7 +184,19 @@
         "Julio Dinis: el cierre pasa del 4T 2026 al 1T 2027.",
         "Castilho 3: el cierre pasa del 3T 2027 al 4T 2027.",
         "Los tres primeros cobros llegarán juntos en el 1T 2027: Julio Dinis (7.932 €), Lomas del Tenis (11.033,60 €) y Varadero (5.120 €)."
-      ]
+      ],
+      "variaciones": {
+        "ultima": [],
+        "inicio": [
+          [
+            "Barcelona | Proyecto Mia Nova",
+            45.0,
+            43.0,
+            17.2,
+            13.0
+          ]
+        ]
+      }
     }
   }
 }

@@ -112,6 +112,10 @@ tr.grp td { background: var(--chip); font-weight: 600; text-align: left; }
 .nov table { margin-top: 6px; }
 .nov .tot td { font-weight: 650; border-top: 2px solid var(--line); }
 .nov .none { color: var(--mut); font-style: italic; }
+.nov h4 { font-size: 12.5px; color: var(--mut); font-weight: 600; margin: 14px 0 2px; text-transform: uppercase; letter-spacing: .02em; }
+.up { color: var(--ok); font-weight: 600; }
+.down { color: var(--bad); font-weight: 600; }
+.nov td.name { min-width: 0; }
 details.foot { margin: 20px 0 8px; font-size: 12.5px; color: var(--mut); }
 details.foot summary { cursor: pointer; }
 .updated { font-size: 12px; color: var(--mut); margin-top: 6px; }
@@ -343,6 +347,26 @@ function vNovedades() {
       box.append(el('p', { class: 'none', text: n.sin_cobros }));
     }
     if (n.cambios && n.cambios.length) box.append(el('ul', {}, ...n.cambios.map((c) => el('li', { text: c }))));
+    const v = n.variaciones || {};
+    const corto = (p) => p.replace(/\s*(\||\sI)\s*(Proyecto\s+|Residencial\s+|Hotel\s+)?/, ' · ');
+    const pp = (d) => el('span', { class: d > 0 ? 'up' : d < 0 ? 'down' : '', text: (d > 0 ? '▲ +' : d < 0 ? '▼ ' : '') + nf(1).format(d) + ' pp' });
+    if (v.ultima) {
+      box.append(el('h4', { text: 'Subidas y bajadas desde el ' + fdate(nov.desde) }));
+      if (v.ultima.length) {
+        const tb = el('tbody');
+        v.ultima.forEach(([p, a, b]) => tb.append(el('tr', {}, el('td', { class: 'name', text: corto(p) }), el('td', { text: pct(a) + ' → ' + pct(b) }), el('td', {}, pp(b - a)))));
+        box.append(el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', { class: 'l', text: 'Proyecto' }), el('th', { text: 'Rentab. total' }), el('th', { text: 'Cambio' }))), tb)));
+      } else box.append(el('p', { class: 'none', text: 'Ningún proyecto cambia 3 puntos o más.' }));
+    }
+    if (v.inicio && v.inicio.length) {
+      box.append(el('h4', { text: 'Frente a lo previsto al invertir' }));
+      const tb = el('tbody');
+      v.inicio.forEach(([p, re, ra, te, ta]) => tb.append(el('tr', {}, el('td', { class: 'name', text: corto(p) }),
+        el('td', {}, pct(re) + ' → ' + pct(ra), el('br'), pp(ra - re)),
+        el('td', {}, pct(te) + ' → ' + pct(ta), el('br'), pp(ta - te)))));
+      box.append(el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', { class: 'l', text: 'Proyecto' }), el('th', { text: 'Rentab. total' }), el('th', { text: 'TIR' }))), tb)));
+      box.append(el('p', { class: 'cap', text: 'Proyectos en curso cuya rentabilidad se desvía 5 puntos o más, o su TIR 3 o más, de lo previsto al invertir. pp = puntos porcentuales.' }));
+    }
   });
   return box;
 }
