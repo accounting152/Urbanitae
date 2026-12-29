@@ -64,7 +64,11 @@ def aplicar_evolucion(titular, inv, cal):
             continue
         c = line.rstrip("\n").split(";")
         r = by_name.get(c[0].strip())
-        if not r or FASE.get(r["fase"]) != "En curso":
+        if not r:
+            continue
+        # Previsto al invertir y actual/final, para la comparativa (también en cerrados).
+        r["_rent_prev"], r["_rent_act"], r["_tir_prev"], r["_tir_act"] = numes(c[1]), numes(c[2]), numes(c[3]), numes(c[4])
+        if FASE.get(r["fase"]) != "En curso":
             continue
         pid = r["id"]
         r["target_irr"], r["actual_irr"] = c[3].replace("%", "").replace(",", ".").replace("-", ""), c[4].replace("%", "").replace(",", ".").replace("-", "")
@@ -158,6 +162,10 @@ def build(titular):
             "tir_objetivo_pct": num(r["target_irr"]), "tir_real_pct": num(r["actual_irr"]),
             "plazo_objetivo_meses": num(r["plazo_obj_meses"]), "plazo_real_meses": num(r["plazo_real_meses"]),
             "vencimiento_trimestre": venc_q, "vencimiento_estimado": venc[:10],
+            "rent_prevista_pct": r.get("_rent_prev", num(r["target_coc"])),
+            "rent_actual_pct": r.get("_rent_act", num(r["actual_coc"])),
+            "tir_prevista_pct": r.get("_tir_prev", num(r["target_irr"])),
+            "tir_actual_pct": r.get("_tir_act", num(r["actual_irr"])),
             "meses_hasta_vencimiento": meses(r["fecha_inversion"], venc[:10] or ultimo),
             "ultimo_pago": ultimo, "participacion_pct": num(r["participacion_pct"]),
             "nota": nota,

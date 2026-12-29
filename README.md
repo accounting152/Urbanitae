@@ -1,6 +1,6 @@
 # Urbanitae — seguimiento de inversiones familiares
 
-App web (instalable en el móvil) con las inversiones en Urbanitae: importes, rentabilidad, vencimientos y calendario de pagos.
+App web (instalable en el móvil) con las inversiones en Urbanitae: importes, rentabilidad, vencimientos, calendario de pagos y comparativa entre lo previsto al invertir y lo real.
 
 **Abrir:** https://accounting152.github.io/Urbanitae/
 

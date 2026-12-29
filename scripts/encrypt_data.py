@@ -21,7 +21,7 @@ NUM = {"importe_invertido", "capital_activo", "cobrado_bruto", "pendiente_calend
        "pendiente_hasta_total_bruto", "total_esperado_bruto", "beneficio_esperado",
        "rentabilidad_total_pct", "tir_calculada_pct", "tir_objetivo_pct", "tir_real_pct",
        "plazo_objetivo_meses", "plazo_real_meses", "meses_hasta_vencimiento",
-       "participacion_pct", "importe_bruto"}
+       "participacion_pct", "importe_bruto", "rent_prevista_pct", "rent_actual_pct", "tir_prevista_pct", "tir_actual_pct"}
 
 
 def rows(path):

@@ -116,6 +116,11 @@ tr.grp td { background: var(--chip); font-weight: 600; text-align: left; }
 .up { color: var(--ok); font-weight: 600; }
 .down { color: var(--bad); font-weight: 600; }
 .nov td.name { min-width: 0; }
+.cmp .kv { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.cmp .kv .v { font-size: 20px; font-weight: 650; }
+.cmp .kv .arrow { color: var(--mut); }
+.bars text { font-size: 11px; fill: var(--mut); }
+.bars .lab { fill: var(--fg); }
 details.foot { margin: 20px 0 8px; font-size: 12.5px; color: var(--mut); }
 details.foot summary { cursor: pointer; }
 .updated { font-size: 12px; color: var(--mut); margin-top: 6px; }
@@ -148,6 +153,7 @@ details.foot summary { cursor: pointer; }
       <button data-tab="inversiones">Inversiones</button>
       <button data-tab="calendario">Calendario de pagos</button>
       <button data-tab="tabla">Tabla por trimestres</button>
+      <button data-tab="comparativa">Previsto vs real</button>
     </nav>
   </header>
   <main id="main"></main>
@@ -194,7 +200,7 @@ async function decrypt(pw) {
 }
 
 let D = null;
-const state = { tab: 'resumen', titular: store.get('urb-titular') || '', estado: 'En curso', orden: 'vencimiento_estimado' };
+const state = { cmpEstado: 'En curso', cmpMetric: 'rent', cmpOrden: 'delta', tab: 'resumen', titular: store.get('urb-titular') || '', estado: 'En curso', orden: 'vencimiento_estimado' };
 
 async function unlock(pw, remember) {
   const btn = $('#unlockBtn'); btn.disabled = true; btn.textContent = 'Abriendo…'; $('#err').textContent = '';
@@ -204,7 +210,7 @@ async function unlock(pw, remember) {
     $('#lock').hidden = true; $('#app').hidden = false;
     fillTitulares();
     const h = location.hash.slice(1);
-    go(['resumen', 'inversiones', 'calendario', 'tabla'].includes(h) ? h : 'resumen');
+    go(['resumen', 'inversiones', 'calendario', 'tabla', 'comparativa'].includes(h) ? h : 'resumen');
   } catch (e) {
     store.del('urb-pw');
     $('#err').textContent = e.message === 'net' ? 'No se pudieron descargar los datos. Revisa la conexión.' : 'Contraseña incorrecta.';
@@ -471,11 +477,87 @@ function vTabla(x) {
     el('div', { class: 'scroll' }, el('table', { class: 'pivot' }, el('thead', {}, r1, r2), tb, el('tfoot', {}, ft)))));
 }
 
+function vComparativa(x) {
+  const m = $('#main');
+  const pp = (d) => el('span', { class: d > 0.05 ? 'up' : d < -0.05 ? 'down' : '', text: d === null || isNaN(d) ? '—' : (d > 0.05 ? '▲ +' : d < -0.05 ? '▼ ' : '') + nf(1).format(d) + ' pp' });
+  const corto = (p) => p.replace(/\s*(\||\sI)\s*(Proyecto\s+|Residencial\s+|Hotel\s+)?/, ' · ');
+  const base = x.inv.filter((r) => r.estado !== 'Cancelado' && r.rent_prevista_pct !== null && r.rent_prevista_pct !== undefined);
+  const pond = (rows, f) => { const w = sum(rows.filter((r) => r[f] !== null), (r) => r.importe_invertido); return w ? sum(rows.filter((r) => r[f] !== null), (r) => r[f] * r.importe_invertido) / w : null; };
+  m.append(el('p', { class: 'lede' }, 'Rentabilidad y TIR que Urbanitae preveía al invertir, frente a la ', el('b', { text: 'obtenida' }), ' en los proyectos cerrados y la ', el('b', { text: 'esperada hoy' }), ' en los que siguen en curso, según su última actualización.'));
+  const card = (titulo, rows, final) => {
+    const rp = pond(rows, 'rent_prevista_pct'), ra = pond(rows, 'rent_actual_pct'), tp = pond(rows, 'tir_prevista_pct'), ta = pond(rows, 'tir_actual_pct');
+    return el('div', { class: 'card cmp' }, el('h2', { text: titulo }), el('p', { class: 'cap', text: rows.length + ' proyectos · ' + eur(sum(rows, (r) => r.importe_invertido)) + ' invertidos · ponderado por importe' }),
+      el('div', { class: 'kpi' }, el('div', { class: 'l', text: 'Rentabilidad total: prevista → ' + final }), el('div', { class: 'kv' }, el('span', { class: 'v num', text: pct(rp) }), el('span', { class: 'arrow', text: '→' }), el('span', { class: 'v num', text: pct(ra) }), pp(ra - rp))),
+      el('div', { class: 'kpi', style: 'margin-top:10px' }, el('div', { class: 'l', text: 'TIR anual: prevista → ' + final }), el('div', { class: 'kv' }, el('span', { class: 'v num', text: pct(tp) }), el('span', { class: 'arrow', text: '→' }), el('span', { class: 'v num', text: pct(ta) }), pp(ta - tp))));
+  };
+  const curso = base.filter((r) => r.estado === 'En curso'), cerr = base.filter((r) => r.estado === 'Cerrado');
+  m.append(el('div', { class: 'grid2' }, curso.length ? card('En curso', curso, 'esperada hoy') : null, cerr.length ? card('Cerrados', cerr, 'obtenida') : null));
+
+  const fe = el('select', { 'aria-label': 'Estado' }, ...[['En curso', 'En curso'], ['Cerrado', 'Cerrados'], ['', 'Todos']].map(([v, t]) => el('option', { value: v, text: t })));
+  const fm = el('select', { 'aria-label': 'Métrica' }, el('option', { value: 'rent', text: 'Comparar rentabilidad total' }), el('option', { value: 'tir', text: 'Comparar TIR anual' }));
+  const fo = el('select', { 'aria-label': 'Orden' }, el('option', { value: 'delta', text: 'Ordenar por diferencia' }), el('option', { value: 'nombre', text: 'Ordenar por nombre' }), el('option', { value: 'importe', text: 'Ordenar por importe' }));
+  fe.value = state.cmpEstado; fm.value = state.cmpMetric; fo.value = state.cmpOrden;
+  fe.onchange = () => { state.cmpEstado = fe.value; render(); }; fm.onchange = () => { state.cmpMetric = fm.value; render(); }; fo.onchange = () => { state.cmpOrden = fo.value; render(); };
+  m.append(el('div', { class: 'bar' }, fe, fm, fo));
+
+  const P = state.cmpMetric === 'rent' ? 'rent_prevista_pct' : 'tir_prevista_pct', A = state.cmpMetric === 'rent' ? 'rent_actual_pct' : 'tir_actual_pct';
+  const label = state.cmpMetric === 'rent' ? 'rentabilidad total' : 'TIR anual';
+  const rows = base.filter((r) => !state.cmpEstado || r.estado === state.cmpEstado).map((r) => ({ ...r, _d: r[A] === null ? null : r[A] - r[P] }));
+  rows.sort(state.cmpOrden === 'nombre' ? by((r) => r.proyecto) : state.cmpOrden === 'importe' ? by((r) => r.importe_invertido, true) : by((r) => (r._d === null ? 1e9 : r._d)));
+
+  // Gráfico de diferencias
+  const chart = el('div', { class: 'chart bars' });
+  m.append(el('div', { class: 'card', style: 'margin-bottom:16px' }, el('h2', { text: 'Diferencia en ' + label + ' por proyecto' }),
+    el('p', { class: 'cap', text: 'Puntos porcentuales de ' + label + ' actual u obtenida menos la prevista al invertir. Verde: mejor de lo previsto; rojo: peor.' }), chart));
+  (() => {
+    const rr = rows.filter((r) => r._d !== null && Math.abs(r._d) >= 0.05); const igual = rows.filter((r) => r._d !== null && Math.abs(r._d) < 0.05).length;
+    if (igual) chart.parentElement.append(el('p', { class: 'cap', style: 'margin:8px 0 0', text: igual + (igual === 1 ? ' proyecto va' : ' proyectos van') + ' exactamente según lo previsto y no se muestran en el gráfico.' }));
+    if (!rr.length) { chart.append(el('p', { class: 'none', text: 'Ningún proyecto se desvía de lo previsto.' })); return; }
+    const W = Math.max(300, chart.clientWidth || 340), rh = 22, H = rr.length * rh + 6;
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Diferencia de ' + label + ' por proyecto' }); chart.append(svg);
+    const names = rr.map((r, i) => { const t = sv('text', { x: 0, y: i * rh + 15, class: 'lab' }); t.textContent = corto(r.proyecto) + (multi() ? ' (' + titName(r.titular) + ')' : ''); svg.append(t); return t; });
+    let ml = Math.min(Math.max(...names.map((t) => t.getComputedTextLength() || 100)) + 10, W * 0.48);
+    names.forEach((t) => { while (t.getComputedTextLength() > ml - 10 && t.textContent.length > 6) t.textContent = t.textContent.slice(0, -2) + '…'; });
+    const mx = Math.max(1, ...rr.map((r) => Math.abs(r._d))), lw = 56, half = (W - ml - lw * 2) / 2, x0 = ml + lw + half;
+    svg.append(sv('line', { x1: x0, x2: x0, y1: 0, y2: H, stroke: 'var(--line)' }));
+    const tip = tooltip(chart);
+    rr.forEach((r, i) => {
+      const w = Math.abs(r._d) / mx * half, y = i * rh + 4;
+      svg.append(sv('rect', { x: r._d >= 0 ? x0 : x0 - w, y, width: Math.max(1, w), height: rh - 8, rx: 2, fill: r._d >= 0 ? 'var(--ok)' : 'var(--bad)' }));
+      const v = sv('text', { x: r._d >= 0 ? x0 + w + 4 : x0 - w - 4, y: y + 11, 'text-anchor': r._d >= 0 ? 'start' : 'end' }); v.textContent = (r._d > 0 ? '+' : '') + nf(1).format(r._d); svg.append(v);
+      const hit = sv('rect', { x: 0, y: i * rh, width: W, height: rh, fill: 'transparent' });
+      const show = (ev) => tip.show(ev, [[r.proyecto], ['Prevista', pct(r[P])], [r.estado === 'Cerrado' ? 'Obtenida' : 'Esperada hoy', pct(r[A])], ['Diferencia', (r._d > 0 ? '+' : '') + nf(1).format(r._d) + ' pp']]);
+      hit.addEventListener('pointermove', show); hit.addEventListener('pointerdown', show); hit.addEventListener('pointerleave', () => tip.hide());
+      svg.append(hit);
+    });
+  })();
+
+  // Tabla (ordenador) y tarjetas (móvil)
+  const tb = el('tbody');
+  rows.forEach((r) => tb.append(el('tr', {}, el('td', { class: 'name' }, safeUrl(r.url) ? el('a', { href: r.url, target: '_blank', rel: 'noopener', text: r.proyecto }) : r.proyecto, el('span', { class: 'sub', text: (multi() ? titName(r.titular) + ' · ' : '') + r.modelo + ' · ' + r.estado })),
+    el('td', { text: eur(r.importe_invertido) }),
+    el('td', { text: pct(r.rent_prevista_pct) }), el('td', { text: pct(r.rent_actual_pct) }), el('td', {}, pp(r.rent_actual_pct === null ? null : r.rent_actual_pct - r.rent_prevista_pct)),
+    el('td', { text: pct(r.tir_prevista_pct) }), el('td', { text: pct(r.tir_actual_pct) }), el('td', {}, pp(r.tir_actual_pct === null ? null : r.tir_actual_pct - r.tir_prevista_pct)))));
+  m.append(el('div', { class: 'card wide-only' }, el('h2', { text: 'Detalle por proyecto' }), el('div', { class: 'scroll' }, el('table', {},
+    el('thead', {}, el('tr', {}, el('th', { class: 'l', text: 'Proyecto' }), el('th', { text: 'Invertido' }), el('th', { text: 'Rentab. prevista' }), el('th', { text: 'Rentab. actual*' }), el('th', { text: 'Dif.' }), el('th', { text: 'TIR prevista' }), el('th', { text: 'TIR actual*' }), el('th', { text: 'Dif.' }))), tb))));
+  const cards = el('div', { class: 'cards' });
+  rows.forEach((r) => cards.append(el('div', { class: 'card icard' },
+    el('div', { class: 'h' }, el('b', { text: r.proyecto }), el('span', { class: 'pill', text: r.estado })),
+    el('span', { class: 'sub', text: (multi() ? titName(r.titular) + ' · ' : '') + r.modelo + ' · ' + eur(r.importe_invertido) }),
+    el('dl', {},
+      el('div', {}, el('dt', { text: 'Rentab. prevista → actual*' }), el('dd', { text: pct(r.rent_prevista_pct) + ' → ' + pct(r.rent_actual_pct) })),
+      el('div', {}, el('dt', { text: 'Diferencia' }), el('dd', {}, pp(r.rent_actual_pct === null ? null : r.rent_actual_pct - r.rent_prevista_pct))),
+      el('div', {}, el('dt', { text: 'TIR prevista → actual*' }), el('dd', { text: pct(r.tir_prevista_pct) + ' → ' + pct(r.tir_actual_pct) })),
+      el('div', {}, el('dt', { text: 'Diferencia' }), el('dd', {}, pp(r.tir_actual_pct === null ? null : r.tir_actual_pct - r.tir_prevista_pct)))))));
+  m.append(cards);
+  m.append(el('p', { class: 'cap', style: 'margin-top:10px', text: '*Actual: obtenida en los proyectos cerrados y esperada hoy, según Urbanitae, en los que siguen en curso. Los cancelados no se incluyen. Un proyecto que termina antes de plazo puede tener menos rentabilidad total pero una TIR parecida: la TIR mide el rendimiento por año.' }));
+}
+
 function render() {
   if (!D) return;
   const m = $('#main'); m.replaceChildren();
   const x = data();
-  ({ resumen: vResumen, inversiones: vInversiones, calendario: vCalendario, tabla: vTabla })[state.tab](x);
+  ({ resumen: vResumen, inversiones: vInversiones, calendario: vCalendario, tabla: vTabla, comparativa: vComparativa })[state.tab](x);
   m.append(el('details', { class: 'foot' }, el('summary', { text: 'Cómo se calculan las cifras' }),
     el('p', { text: 'Datos extraídos del área privada de Urbanitae (Mis inversiones y Cartera de inversión). Importes en bruto: Urbanitae retiene el 19 % de los rendimientos al pagar; en «Movimientos» se ven los netos.' }),
     el('p', { text: '«Total esperado» y la rentabilidad total salen de la previsión de devolución que Urbanitae publica por proyecto. El vencimiento es el trimestre previsto por Urbanitae.' }),
