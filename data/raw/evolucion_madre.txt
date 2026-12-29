@@ -1,0 +1,8 @@
+# urbanitae.com/es/privado/evolucion/ · "Evolución de mis proyectos" (cuenta de la madre), extraído 2026-12-29
+# proyecto;rent_est;rent_act;tir_est;tir_act;invertido;ganancia_estimada(total a recibir);pendiente_de_recibir;cierre_estimado;proximo_reembolso;tipo
+Oporto | Proyecto Julio Dinis;32,20%;32,20%;15%;15%;6.000€;7.932€;7.932€;T1 2027;T1 2027;Plusvalía
+Lisboa | Proyecto Castilho 3;55%;55%;17%;16,50%;9.000€;13.950€;13.950€;T4 2027;T3 2027;Plusvalía
+Barcelona | Proyecto Mia Nova;45%;43%;17,20%;13%;5.000€;7.250€;7.250€;T3 2027;T3 2027;Plusvalía
+Lisboa | Proyecto Quinta dos Pinheiros;71,30%;71,30%;18,50%;17,20%;11.000€;18.843€;18.843€;T1 2029;T2 2029;Plusvalía
+Marbella | Proyecto Lomas del Tenis;28%;28%;14%;14%;8.620€;11.033,60€;11.033,60€;T1 2027;T1 2027;Préstamo
+Málaga | Proyecto Varadero;28%;28%;14%;14%;4.000€;5.120€;5.120€;T1 2027;T1 2027;Préstamo
