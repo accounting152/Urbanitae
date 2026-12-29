@@ -19,7 +19,7 @@ Datos económicos de las inversiones en Urbanitae (crowdfunding), extraídos del
 | Código | Titular | Última extracción |
 |---|---|---|
 | `fj` | Yo | 2026-12-29 |
-| `padre` | Padre | 2026-11-17 |
+| `padre` | Padre | 2026-12-29 |
 | `madre` | Madre | 2026-11-17 |
 
 ## Ficheros

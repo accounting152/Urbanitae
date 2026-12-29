@@ -13,7 +13,6 @@ FASE = {"FORMALIZED": "En curso", "FUNDED": "En curso", "CLOSED": "Cerrado", "CA
 # Préstamos en los que el calendario de Urbanitae solo muestra el próximo cupón y no la
 # devolución del capital: vencimiento estimado a partir del plazo de la ficha del proyecto.
 VENC_MANUAL = {
-    "P000431": ("2027-Q4", "Préstamo a 24 meses desde el 11/12/2025: el capital se devolvería hacia el 4T 2027. El calendario solo muestra los cupones trimestrales."),
 }
 Q_MID = {"Q1": (2, 15), "Q2": (5, 15), "Q3": (8, 15), "Q4": (11, 15)}
 

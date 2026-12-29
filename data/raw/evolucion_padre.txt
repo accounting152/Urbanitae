@@ -1,0 +1,20 @@
+# urbanitae.com/es/privado/evolucion/ · "Evolución de mis proyectos" (cuenta del padre), extraído 2026-12-29
+# proyecto;rent_est;rent_act;tir_est;tir_act;invertido;ganancia_estimada(total a recibir);pendiente_de_recibir;cierre_estimado;proximo_reembolso;tipo
+Burgos | Proyecto Torre Zenit;35,90%;35,90%;13%;13,10%;4.500€;6.115,50€;6.115,50€;T2 2027;T2 2027;Plusvalía
+Marbella | Proyecto Elviria Homes;53,40%;53,40%;15,30%;13,29%;3.000€;4.602€;4.602€;T4 2028;T4 2027;Plusvalía
+Málaga | Proyecto Bulevar 360;13%;20,04%;13%;12,69%;4.000€;4.520€;0€;T1 2026;-;Préstamo
+Marbella | Proyecto Salvia II;46,60%;46,60%;14,50%;14,50%;5.000€;7.330€;6.854,34€;T3 2027;T3 2027;Plusvalía
+Málaga | Proyecto Bulevar 360 II;11,91%;18,59%;13%;12,79%;5.050€;5.651,46€;0€;T1 2026;-;Préstamo
+Marbella | Proyecto Salvia II - Tramo II;46,60%;46,60%;14,50%;14,50%;2.500€;3.665€;3.427,17€;T3 2027;T3 2027;Plusvalía
+Madrid | Proyecto López de Hoyos;43,50%;43,50%;15%;10%;4.000€;5.740€;5.018,08€;T4 2028;T4 2028;Plusvalía
+Barcelona | Proyecto Residencial Priorat;46,60%;46,66%;15,50%;14,90%;5.000€;7.330€;7.330€;T4 2027;T4 2027;Plusvalía
+Paris | Proyecto Marjolin;63,50%;10%;17,80%;5%;9.900€;16.186,50€;5.546,02€;T4 2027;T4 2027;Plusvalía
+Málaga I Proyecto El Higuerón TB51;55%;55%;15,80%;15,80%;720€;1.116€;1.116€;T2 2028;T2 2028;Plusvalía
+Barcelona | Proyecto Gavá Mar;67,80%;67,80%;16,60%;16,70%;7.000€;11.746€;11.746€;T2 2029;T2 2029;Plusvalía
+Barcelona | Proyecto Gavá Mar II;67,80%;67,80%;16,70%;16,80%;5.000€;8.390€;8.390€;T2 2029;T2 2029;Plusvalía
+Málaga | Proyecto Las Mesas;49,40%;49,40%;15,20%;15,20%;5.000€;7.470€;7.470€;T1 2029;T1 2029;Plusvalía
+Madrid | Proyecto Residencia Marte;38%;35%;15%;15%;8.000€;11.040€;11.040€;T2 2028;T2 2028;Plusvalía
+Madrid | Proyecto Alcalá 552;26%;26%;13%;13%;8.000€;10.080€;9.245,11€;T4 2027;T4 2026;Préstamo
+Sevilla | Proyecto Jardines del Ayra II;61%;61%;17,30%;17,30%;4.570€;7.357,70€;7.357,70€;T1 2029;T1 2029;Plusvalía
+Asturias | Proyecto Residencial Contrueces;76,20%;76,62%;17,60%;13,50%;10.000€;17.620€;17.620€;T4 2029;T4 2029;Plusvalía
+Marseillan | Port Marseillan;24%;24%;11%;12%;5.500€;6.820€;4.591,17€;T3 2028;T3 2028;Préstamo
