@@ -43,6 +43,9 @@ def payload():
         data["pagos"] += rows(d / "pagos.csv")
         if (d / "resumen.json").exists():
             data["resumen"][d.name] = json.load(open(d / "resumen.json", encoding="utf-8"))
+    nov = ROOT / "data" / "raw" / "novedades.json"
+    if nov.exists():
+        data["novedades"] = json.load(open(nov, encoding="utf-8"))
     return data
 
 

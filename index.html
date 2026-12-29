@@ -104,6 +104,14 @@ tr.grp td { background: var(--chip); font-weight: 600; text-align: left; }
 .icard dl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 10px 0 0; }
 .icard dt { font-size: 11px; color: var(--mut); }
 .icard dd { margin: 0; font-variant-numeric: tabular-nums; }
+.nov h3 { font-size: 14px; margin: 16px 0 4px; display: flex; align-items: center; gap: 8px; }
+.nov h3:first-of-type { margin-top: 10px; }
+.nov p { margin: 4px 0; }
+.nov ul { margin: 8px 0 0; padding-left: 18px; }
+.nov li { margin: 4px 0; }
+.nov table { margin-top: 6px; }
+.nov .tot td { font-weight: 650; border-top: 2px solid var(--line); }
+.nov .none { color: var(--mut); font-style: italic; }
 details.foot { margin: 20px 0 8px; font-size: 12.5px; color: var(--mut); }
 details.foot summary { cursor: pointer; }
 .updated { font-size: 12px; color: var(--mut); margin-top: 6px; }
@@ -315,9 +323,34 @@ const nameCell = (r, nota) => el('td', { class: 'name' }, safeUrl(r.url) ? el('a
 const titName = (k) => (D.titulares || {})[k] || k;
 const multi = () => !state.titular && Object.keys(D.titulares || {}).length > 1;
 
+function vNovedades() {
+  const nov = D.novedades; if (!nov || !nov.titulares) return null;
+  const ts = Object.keys(nov.titulares).filter((t) => !state.titular || t === state.titular);
+  if (!ts.length) return null;
+  const box = el('div', { class: 'card nov', style: 'margin-bottom:16px' },
+    el('h2', { text: 'Novedades desde el ' + fdate(nov.desde) }),
+    el('p', { class: 'cap', text: 'Cambios detectados en la actualización del ' + fdate(nov.fecha) + '.' }));
+  ts.forEach((t) => {
+    const n = nov.titulares[t];
+    box.append(el('h3', { text: titName(t) === 'Yo' ? 'Paco' : titName(t) }));
+    if (n.resumen) box.append(el('p', { text: n.resumen }));
+    if (n.cobros && n.cobros.length) {
+      const tb = el('tbody');
+      n.cobros.forEach(([f, p, v, nota]) => tb.append(el('tr', {}, el('td', { class: 'l', text: fdate(f) }), el('td', { class: 'name', text: p + (nota ? ' (' + nota + ')' : '') }), el('td', { text: eur2(v) }))));
+      tb.append(el('tr', { class: 'tot' }, el('td', { class: 'l', text: 'Total' }), el('td'), el('td', { text: eur2(sum(n.cobros, (c) => c[2])) })));
+      box.append(el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', { class: 'l', text: 'Fecha' }), el('th', { class: 'l', text: 'Proyecto' }), el('th', { text: 'Neto recibido' }))), tb)));
+    } else if (n.sin_cobros) {
+      box.append(el('p', { class: 'none', text: n.sin_cobros }));
+    }
+    if (n.cambios && n.cambios.length) box.append(el('ul', {}, ...n.cambios.map((c) => el('li', { text: c }))));
+  });
+  return box;
+}
+
 function vResumen(x) {
   const k = x.k, m = $('#main');
   m.append(el('p', { class: 'lede' }, 'Tienes ', el('b', { text: eur(k.invertido_en_curso) }), ' invertidos en ', el('b', { text: String(k.n_en_curso) }), ' proyectos en curso. Urbanitae prevé devolverte ', el('b', { text: eur(k.total_esperado) }), ', un beneficio de ', el('b', { text: eur(k.beneficio) }), ' (', el('b', { text: '+' + pct(k.rentabilidad) }), ').', k.prox ? [' El próximo vencimiento previsto es ', el('b', { text: k.prox.proyecto }), ' en ', el('b', { text: trim(k.prox.vencimiento_trimestre) }), '.'] : null));
+  const nv = vNovedades(); if (nv) m.append(nv);
   const kp = (l, v, s) => el('div', { class: 'card kpi' }, el('div', { class: 'l', text: l }), el('div', { class: 'v num', text: v }), s ? el('div', { class: 's', text: s }) : null);
   m.append(el('div', { class: 'kpis' },
     kp('Invertido en curso', eur(k.invertido_en_curso), 'Histórico ' + eur(k.invertido_total)),

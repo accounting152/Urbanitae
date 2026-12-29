@@ -1,0 +1,47 @@
+{
+  "fecha": "2026-12-29",
+  "desde": "2026-11-17",
+  "titulares": {
+    "fj": {
+      "resumen": "Lo cobrado (50.208,76 €) y la rentabilidad prevista hoy de los proyectos en curso (53,48 %) cuadran con la web de Urbanitae.",
+      "cobros": [
+        ["2026-11-20", "Allonbay Azure", 992.25, ""],
+        ["2026-12-15", "Oceánika", 4188.77, ""],
+        ["2026-12-17", "Villa Alcalá", 1596.98, "intereses"],
+        ["2026-12-24", "La Antilla", 5187.83, ""],
+        ["2026-12-24", "Celestia Homes", 664.08, ""]
+      ],
+      "sin_cobros": "",
+      "cambios": [
+        "Oceánika: prácticamente terminado; según Urbanitae solo quedan unos 59 € por cobrar.",
+        "La Antilla: devolvió 5.188 € de capital, pero el cierre se retrasa al 3T 2028.",
+        "Celestia Homes: la rentabilidad actualizada cae del 38 % al 5 % (TIR 4 %).",
+        "Villa Alcalá: Urbanitae ya le da cierre en el 2T 2027 (antes no tenía fecha).",
+        "Fechas que se adelantan: Elviria Homes al 4T 2027; Allonbay Azure y Celestia Homes al 1T 2027.",
+        "La columna TIR muestra ahora la TIR actualizada de Urbanitae en todos los proyectos, en lugar del cálculo aproximado."
+      ]
+    },
+    "padre": {
+      "resumen": "Capital activo de 74.836,73 € y rentabilidad actualizada del 44,96 % (antes 44,05 %), igual que en la web de Urbanitae.",
+      "cobros": [],
+      "sin_cobros": "Sin cobros desde el 17/11. El último fue Port Marseillan, el 11/11/2026 (227,93 € netos). Solo cambian las previsiones.",
+      "cambios": [
+        "Marjolin (París): la rentabilidad actualizada se queda en un 10 % (TIR 5 %), muy por debajo del 63,5 % previsto al invertir. Ya ha recuperado casi todo: quedan unos 250 € por cobrar, con cierre en el 4T 2027.",
+        "Alcalá 552: Urbanitae confirma el cierre en el 4T 2027, la fecha que ya se había estimado.",
+        "Residencia Marte: baja un poco, del 38 % al 35 % (total esperado de 10.800 €).",
+        "Contrueces: sigue en el 76,6 %, pero la TIR actualizada baja del 17,6 % al 13,5 % porque el plazo se alarga hasta el 4T 2029.",
+        "La columna TIR muestra ahora la TIR actualizada de Urbanitae en todos los proyectos."
+      ]
+    },
+    "madre": {
+      "resumen": "43.620 € invertidos y rentabilidad actualizada del 46,79 %, sin cambios desde noviembre.",
+      "cobros": [],
+      "sin_cobros": "Sin cobros en 2026.",
+      "cambios": [
+        "Julio Dinis: el cierre pasa del 4T 2026 al 1T 2027.",
+        "Castilho 3: el cierre pasa del 3T 2027 al 4T 2027.",
+        "Los tres primeros cobros llegarán juntos en el 1T 2027: Julio Dinis (7.932 €), Lomas del Tenis (11.033,60 €) y Varadero (5.120 €)."
+      ]
+    }
+  }
+}

@@ -42,7 +42,8 @@ Datos económicos de las inversiones en Urbanitae (crowdfunding), extraídos del
 
 1. Extraer de nuevo los datos de la web y sustituir los ficheros de `data/raw/`.
 2. Ejecutar `python3 scripts/build_data.py fj padre madre`.
-3. Ejecutar `python3 scripts/encrypt_data.py` (pide la contraseña) para regenerar `data.enc.json`.
+3. Escribir las novedades de la actualización en `data/raw/novedades.json` (salen en la pestaña Resumen de la app).
+4. Ejecutar `python3 scripts/encrypt_data.py` (pide la contraseña) para regenerar `data.enc.json`.
 
 ## Panel en Claude
 
